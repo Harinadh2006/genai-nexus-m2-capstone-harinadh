@@ -1,5 +1,4 @@
 
-
 def create_chunks(documents):
     chunks = []
 
@@ -12,7 +11,9 @@ def create_chunks(documents):
         chunks.append({
             "doc": doc["doc"],
             "page": doc["page"],
+            "date": doc.get("date", ""),
             "text": text
         })
 
     return chunks
+
