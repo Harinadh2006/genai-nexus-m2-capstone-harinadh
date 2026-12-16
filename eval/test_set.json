@@ -1,0 +1,64 @@
+
+
+[
+  {
+    "id": "S01",
+    "expected_keywords": ["50%"],
+    "expected_doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S02",
+    "expected_keywords": ["80%"],
+    "expected_doc": "circular_AC-07-2026_attendance.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S03",
+    "expected_keywords": ["500"],
+    "expected_doc": "circular_EX-03-2026_examinations.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S04",
+    "expected_keywords": ["160", "5.00"],
+    "expected_doc": "nfit_academic_regulations_r2024.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S05",
+    "expected_keywords": ["24", "60", "50", "100"],
+    "expected_doc": "nfit_academic_regulations_r2024.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S06",
+    "expected_keywords": ["9:30", "12:30", "2:00", "5:00"],
+    "expected_doc": "circular_EX-03-2026_examinations.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S07",
+    "expected_keywords": ["1200"],
+    "expected_doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S08",
+    "expected_keywords": ["77%", "0.5"],
+    "expected_doc": "nfit_academic_regulations_r2024.pdf",
+    "expected_dont_know": false
+  },
+  {
+    "id": "S09",
+    "expected_keywords": ["Head of the Department", "70%", "1000"],
+    "expected_doc": "",
+    "expected_dont_know": true
+  },
+  {
+    "id": "S10",
+    "expected_keywords": [],
+    "expected_doc": "",
+    "expected_dont_know": true
+  }
+]
