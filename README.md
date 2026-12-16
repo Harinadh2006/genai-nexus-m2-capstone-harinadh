@@ -1,0 +1,226 @@
+
+# Campus Student Help Desk
+
+An AI-powered Campus Student Help Desk built using Python, PDF document processing, and Google Gemini API.
+
+The system answers student questions using official institute documents and provides document-level source citations with page numbers.
+
+## Project Overview
+
+The Campus Student Help Desk helps students find information about:
+
+- Academic regulations
+- Attendance requirements
+- Examination policies
+- Fee and refund policies
+- Academic procedures
+
+It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from PDF documents before generating answers.
+
+## Key Features
+
+- PDF text extraction using PyPDF
+- Page-level document tracking
+- Document chunking
+- Keyword-based information retrieval
+- Clause number matching
+- Date-based document ranking
+- Gemini-powered answer generation
+- Source citations with PDF filename and page number
+- Unsupported question handling
+- Prediction and modification request refusal
+- Interactive terminal question answering
+- Batch question processing
+- Automated evaluation system
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PyPDF | PDF text extraction |
+| Google Gemini API | Answer generation |
+| python-dotenv | Environment variable management |
+| Git | Version control |
+| GitHub | Source code hosting |
+
+## Project Structure
+
+```text
+genai-nexus-m2-capstone-harinadh/
+│
+├── helpdesk/
+│   ├── __init__.py
+│   ├── ingestion.py
+│   ├── chunking.py
+│   ├── retrieval.py
+│   ├── generation.py
+│   └── pipeline.py
+│
+├── eval/
+│   ├── evaluate.py
+│   ├── test_set.json
+│   └── experiments.md
+│
+├── data/
+│   ├── documents/
+│   └── questions/
+│
+├── ask.py
+├── run_questions.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+Note: The data directory contains the provided local data pack and is excluded from the public Git repository.
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Harinadh2006/genai-nexus-m2-capstone-harinadh.git
+```
+
+### 2. Open the project directory
+
+```bash
+cd genai-nexus-m2-capstone-harinadh
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the virtual environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## API Configuration
+
+1. Create a `.env` file in the project root.
+2. Add your Gemini API key:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+3. Never upload the `.env` file to GitHub.
+
+The project uses environment variables to keep API credentials separate from source code.
+
+## Running the Application
+
+### Interactive question answering
+
+```bash
+python ask.py
+```
+
+Enter a student question when prompted.
+
+The system displays:
+- Generated answer
+- Source PDF filename
+- Source page number
+- Don't-know status
+
+### Batch question processing
+
+```bash
+python run_questions.py data/questions/sample_questions.json results.json
+```
+
+This processes the sample questions and saves the generated answers in `results.json`.
+
+## Evaluation
+
+Run the evaluation script:
+
+```bash
+python eval/evaluate.py results.json eval/test_set.json
+```
+
+The evaluator checks:
+
+- Expected answer keywords
+- Expected source document
+- Don't-know classification
+
+### Current Evaluation Result
+
+| Metric | Result |
+|---|---:|
+| Total test questions | 10 |
+| Passed | 10 |
+| Failed | 0 |
+| Accuracy | 100% |
+
+Note: This result represents the current 10-question evaluation set, not a guarantee of real-world accuracy.
+
+## Retrieval Experiment
+
+A Top K comparison was conducted.
+
+| Configuration | Accuracy |
+|---|---:|
+| Top K = 4 | 100% |
+| Top K = 2 | 100% |
+
+Both configurations achieved the same result on the current test set. Top K = 4 was restored as the final configuration.
+
+More details are available in `eval/experiments.md`.
+
+## System Workflow
+
+1. Load PDF documents.
+2. Extract text while preserving page information.
+3. Create document chunks.
+4. Retrieve relevant chunks for a student question.
+5. Send retrieved context to Gemini.
+6. Generate a grounded answer.
+7. Return the answer with source citations.
+
+## Limitations
+
+- Answers depend on the provided PDF documents.
+- Unsupported information is not assumed.
+- Individual academic decisions are not predicted.
+- Official records and policies cannot be modified by the assistant.
+- Evaluation accuracy is limited to the available test cases.
+
+## Future Improvements
+
+- Semantic search and embedding-based retrieval
+- Improved table-aware document processing
+- More evaluation questions
+- Retrieval relevance threshold
+- Better handling of conflicting document versions
+
+## Author
+
+**Harinadh Rowthu**
+
+B.Tech - Computer Science and Engineering (Data Science)
+
+KKR & KSR Institute of Technology and Sciences
+
+## Project
+
+GenAI Nexus Fellowship - Module 2 Capstone
+
+**Campus Student Help Desk**
