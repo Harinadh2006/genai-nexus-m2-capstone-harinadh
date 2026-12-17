@@ -3,5 +3,5 @@
 data/
 __pycache__/
 *.pyc
-.pytest_cache/New-Item helpdesk\pipeline.py -ItemType File
+.pytest_cache/
 results.json
