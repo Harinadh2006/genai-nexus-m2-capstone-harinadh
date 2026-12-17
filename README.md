@@ -234,3 +234,49 @@ KKR & KSR Institute of Technology and Sciences
 GenAI Nexus Fellowship - Module 2 Capstone
 
 **Campus Student Help Desk**
+
+---
+
+## Viva and Demo Guide
+
+### 5-Minute Live Demonstration
+
+1. Activate the Python virtual environment.
+2. Run the application using `python ask.py`.
+3. Ask a question about attendance rules.
+4. Show the generated answer with document name and page number.
+5. Ask an unsupported question, such as the Dean's phone number.
+6. Demonstrate that the system responds with "I don't know" instead of guessing.
+7. Run the batch evaluation using the sample questions.
+
+### 10-Minute Code Explanation
+
+| Module | Responsibility |
+|---|---|
+| `ingestion.py` | Extracts text and page information from PDFs using PyPDF. |
+| `chunking.py` | Organizes extracted page text into chunks. |
+| `retrieval.py` | Finds relevant chunks using keyword and clause matching. |
+| `generation.py` | Generates grounded answers using the Gemini API. |
+| `pipeline.py` | Connects ingestion, chunking, retrieval and generation. |
+| `ask.py` | Provides the interactive terminal interface. |
+| `run_questions.py` | Processes multiple evaluation questions. |
+| `eval/evaluate.py` | Evaluates answers, sources and refusal behavior. |
+
+### Important Technical Concepts
+
+- **RAG:** Retrieval-Augmented Generation combines document retrieval with answer generation.
+- **Grounded answers:** Responses are generated using retrieved document content.
+- **Source attribution:** Each supported answer includes its document name and page number.
+- **Safe refusal:** Unsupported questions and individual decision predictions are not answered with guesses.
+- **Date priority:** Newer applicable circulars receive priority over older regulations.
+- **Unit testing:** Python unittest verifies ingestion, chunking and retrieval behavior.
+
+### Test Results
+
+- Official evaluation: 50/50 (100%) on the provided 10-question test set.
+- Automated unit tests: 13/13 passed.
+- Retrieval experiment: Top K = 4 and Top K = 2 both achieved 10/10 on the current custom evaluation set.
+
+### Important Note
+
+Evaluation results demonstrate performance only on the supplied test cases. They do not guarantee accuracy for every possible student question.
