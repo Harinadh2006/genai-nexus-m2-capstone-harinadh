@@ -163,14 +163,24 @@ The evaluator checks:
 
 ### Current Evaluation Result
 
+### Current Official Evaluation Result
+
+The project was evaluated using the official scoring script provided with the capstone data pack.
+
 | Metric | Result |
 |---|---:|
 | Total test questions | 10 |
-| Passed | 10 |
-| Failed | 0 |
-| Accuracy | 100% |
+| Correct answers | 30/30 |
+| Right sources | 10/10 |
+| Correct refusals | 10/10 |
+| **Total Score** | **50/50 (100%)** |
 
-Note: This result represents the current 10-question evaluation set, not a guarantee of real-world accuracy.
+All 10 official test cases passed, including document-based questions, source verification, and unsupported/prediction question refusals.
+
+Note: This score represents performance on the provided 10-question evaluation set and does not guarantee real-world accuracy.
+
+The system also supports source-based calculations. For example, it calculates a 50% tuition refund from the documented semester tuition fee and includes the calculated amount in its answer.
+
 
 ## Retrieval Experiment
 
