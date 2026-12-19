@@ -1,4 +1,6 @@
 
+
+import sys
 from helpdesk.pipeline import ask
 
 
@@ -7,7 +9,14 @@ def main():
     print(" NORTHFIELD INSTITUTE - STUDENT HELP DESK")
     print("=" * 50)
 
-    question = input("\nEnter your question: ").strip()
+    if len(sys.argv) > 2:
+        print('Usage: python ask.py "your question"')
+        return
+
+    if len(sys.argv) == 2:
+        question = sys.argv[1].strip()
+    else:
+        question = input("\nEnter your question: ").strip()
 
     if not question:
         print("Please enter a valid question.")

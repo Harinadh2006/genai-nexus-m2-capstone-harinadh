@@ -11,28 +11,9 @@ def generate_answer(question, chunks):
     """
     Generate an answer using only retrieved document chunks.
     """
-    question_lower = question.lower()
 
-    prediction_phrases = [
-        "will i get",
-        "will i be",
-        "am i going to get",
-        "will they approve",
-        "will my application be approved"
-    ]
 
-    if any(phrase in question_lower for phrase in prediction_phrases):
-        return {
-            "answer": (
-                "I can't know that. Condonation is decided by "
-                "the Head of the Department on your application. "
-                "I can tell you the rules: 70% to below 80% "
-                "attendance, a medical certificate within "
-                "5 working days, and a fee of Rs 1,000 per course."
-            ),
-            "sources": [],
-            "dont_know": True
-        }
+
     if not chunks:
         return {
             "answer": "I don't know. The provided documents do not contain this information.",
