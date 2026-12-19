@@ -60,7 +60,18 @@ class TestRetrieval(unittest.TestCase):
         )
 
         self.assertLessEqual(len(results), 1)
+    def test_unrelated_chunks_are_not_prioritized(self):
+        results = search_chunks(
+            "tuition fee refund",
+            self.chunks
+        )
 
+        self.assertTrue(
+            all(
+                chunk["doc"] == "nfit_fee_and_refund_policy_2026-27.pdf"
+                for chunk in results
+            )
+        )
 
 if __name__ == "__main__":
     unittest.main()

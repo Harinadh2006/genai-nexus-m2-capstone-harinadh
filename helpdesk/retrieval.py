@@ -1,5 +1,4 @@
 
-
 import re
 from datetime import datetime
 
@@ -8,7 +7,8 @@ STOP_WORDS = {
     "what", "is", "the", "of", "for", "in",
     "a", "an", "to", "and", "are", "how",
     "can", "i", "do", "does", "my", "tell",
-    "me", "about", "please", "explain"
+    "me", "about", "please", "explain",
+    "if", "will", "be", "get", "much"
 }
 
 
@@ -20,6 +20,10 @@ TOPIC_RULES = {
     "circular_EX-03-2026_examinations.pdf": {
         "exam", "examination", "photocopy", "revaluation",
         "answer", "script", "timing", "hall"
+    },
+    "nfit_fee_and_refund_policy_2026-27.pdf": {
+        "fee", "fees", "tuition", "refund", "withdraw",
+        "withdrawal", "payment", "installment"
     }
 }
 
@@ -42,7 +46,6 @@ def search_chunks(question, chunks, top_k=4):
         if word not in STOP_WORDS
     ]
 
-    # Detect clause numbers like 4.3 or 6.4
     clause_match = re.search(
         r"\b(?:clause|section)?\s*(\d+\.\d+)\b",
         question
@@ -56,62 +59,72 @@ def search_chunks(question, chunks, top_k=4):
 
     results = []
 
+    # Identify the requested topic from the question
+    question_topics = set()
+
+    for topic_words in TOPIC_RULES.values():
+        if any(word in topic_words for word in keywords):
+            question_topics.update(topic_words.intersection(keywords))
+
     for chunk in chunks:
         text = chunk["text"].lower()
         doc_name = chunk["doc"]
 
-        score = 0
+        # Count meaningful keyword matches
+        matched_keywords = [
+            word for word in keywords
+            if re.search(
+                r"\b" + re.escape(word) + r"\b",
+                text
+            )
+        ]
 
-        # 1. Keyword relevance
-        for word in keywords:
-            if word in text:
-                score += min(text.count(word), 3)
+        keyword_score = 0
 
-        # 2. Exact clause number priority
+        for word in matched_keywords:
+            keyword_score += min(text.count(word), 3)
+
+        # Exact clause matching
+        exact_clause = False
+
         if clause_number:
             clause_pattern = (
-                r"(?<!\d)" +
+                r"(?m)^\s*" +
                 re.escape(clause_number) +
-                r"(?!\d)"
+                r"(?:\s|$)"
             )
 
-            if re.search(clause_pattern, text):
-                score += 20
+            exact_clause = bool(
+                re.search(clause_pattern, text)
+            )
 
-        # 3. Relevant circular priority
-        topic_words = TOPIC_RULES.get(doc_name, set())
+        # Reject weak matches BEFORE adding topic bonus
+        if not exact_clause and keyword_score < 2:
+            continue
 
-        if any(word in topic_words for word in keywords):
+        score = keyword_score
+
+        if exact_clause:
+            score += 30
+
+        # Add topic bonus only to the matching document
+        document_topics = TOPIC_RULES.get(doc_name, set())
+
+        if question_topics.intersection(document_topics):
             score += 10
 
-        if score > 0:
-            date_score = get_date_score(
-                chunk.get("date", "")
-            )
+        date_score = get_date_score(
+            chunk.get("date", "")
+        )
 
-            # Check whether this chunk starts with
-            # the exact requested clause number
-            exact_clause = False
+        results.append((
+            score,
+            date_score,
+            chunk,
+            exact_clause
+        ))
 
-            if clause_number:
-                clause_pattern = (
-                    r"(?m)^\s*" +
-                    re.escape(clause_number) +
-                    r"(?:\s|$)"
-                )
-
-                exact_clause = bool(
-                    re.search(clause_pattern, text)
-                )
-
-            results.append((
-                score,
-                date_score,
-                chunk,
-                exact_clause
-            ))
-
-    # 4. If exact clause is found, remove unrelated pages
+    # Keep exact clause matches when available
     if clause_number:
         exact_results = [
             item for item in results
@@ -121,13 +134,12 @@ def search_chunks(question, chunks, top_k=4):
         if exact_results:
             results = exact_results
 
-    # 5. Sort by relevance, then document date
+    # Sort by relevance, then document date
     results.sort(
         key=lambda item: (item[0], item[1]),
         reverse=True
     )
 
-    # 6. Return top matching chunks
     return [
         item[2]
         for item in results[:top_k]
