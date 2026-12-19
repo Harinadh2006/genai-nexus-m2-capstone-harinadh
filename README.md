@@ -1,327 +1,399 @@
+﻿
+# Northfield Institute - Campus Student Help Desk
 
-# Campus Student Help Desk
+A Python-based AI-powered Campus Student Help Desk that answers student queries using official institute documents, retrieves relevant document sections, and generates grounded answers using Google Gemini.
 
-An AI-powered Campus Student Help Desk built using Python, PDF document processing, and Google Gemini API.
+The system is designed to provide reliable answers with document and page references while declining questions when the required information is unavailable.
 
-The system answers student questions using official institute documents and provides source citations with document names and page numbers.
+## Project Overview
 
-## 1. Project Overview
+Students frequently need information about academic regulations, attendance requirements, examination procedures, fee payments, refunds, and other institutional policies.
 
-The Campus Student Help Desk helps students find information about:
+Finding the correct information across multiple PDF documents can be difficult and time-consuming.
 
-- Academic regulations
-- Attendance requirements
-- Examination policies
-- Fee and refund policies
-- Academic procedures
+This project addresses that problem by building an AI-powered document question-answering system that:
 
-The project uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from PDF documents before generating answers.
+- Extracts text from institutional PDF documents.
+- Preserves document names, page numbers, and document dates.
+- Splits extracted content into meaningful chunks.
+- Retrieves relevant chunks based on student questions.
+- Prioritizes relevant and newer policy documents.
+- Generates answers using Google Gemini.
+- Provides document and page references.
+- Declines questions when sufficient supporting information is unavailable.
 
-## 2. Key Features
+## Key Features
 
-- PDF text extraction using PyPDF
-- Page-level document tracking
-- Document chunking
-- Keyword-based information retrieval
-- Clause number matching
-- Date-based document ranking
-- Gemini-powered answer generation
-- Source citations with PDF filename and page number
-- Unsupported question handling
-- Safe refusal for unsupported predictions
-- Interactive terminal question answering
-- Batch question processing
-- Automated evaluation system
+### 1. PDF Document Ingestion
+- Extracts text from PDF documents.
+- Preserves document names and page numbers.
+- Captures document dates when available.
+- Skips empty PDF pages.
 
-## 3. Technology Stack
+### 2. Document Chunking
+- Divides extracted text into manageable chunks.
+- Preserves document metadata.
+- Supports meaningful retrieval of document content.
+
+### 3. Intelligent Retrieval
+- Uses keyword-based matching.
+- Supports exact clause-number matching.
+- Uses topic-based relevance scoring.
+- Filters weak keyword matches.
+- Uses document dates to prioritize newer information.
+- Supports newer circulars overriding older regulations when relevant.
+
+### 4. Grounded Answer Generation
+- Uses Google Gemini for answer generation.
+- Provides retrieved document context to the model.
+- Instructs the model to answer only using the supplied context.
+- Avoids unsupported answers.
+
+### 5. Source Attribution
+Every generated answer includes supporting document names and page numbers whenever available.
+
+### 6. Unknown Question Handling
+When the required information is not available in the supplied documents, the system can return:
+
+`I don't know`
+
+This helps reduce unsupported or fabricated answers.
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
+| Python 3.10+ | Core programming language |
+| Google Gemini API | AI-based answer generation |
+| Google Gen AI SDK | Gemini integration |
 | PyPDF | PDF text extraction |
-| Google Gemini API | Answer generation |
 | python-dotenv | Environment variable management |
-| Git | Version control |
-| GitHub | Source code hosting |
+| Regular Expressions | Text processing and keyword matching |
+| unittest | Automated testing |
+| Git and GitHub | Version control |
 
-## 4. Project Structure
+## Project Architecture
+
+```text
+Student Question
+       |
+       v
+    ask.py
+       |
+       v
+helpdesk/pipeline.py
+       |
+       v
+ PDF Ingestion
+       |
+       v
+ Document Chunking
+       |
+       v
+ Relevant Retrieval
+       |
+       v
+ Gemini Answer Generation
+       |
+       v
+ Source Attribution
+       |
+       v
+ Final Answer
+```
+
+## Project Structure
 
 ```text
 genai-nexus-m2-capstone-harinadh/
-│
-├── helpdesk/
-│   ├── __init__.py
-│   ├── ingestion.py
-│   ├── chunking.py
-│   ├── retrieval.py
-│   ├── generation.py
-│   └── pipeline.py
-│
-├── eval/
-│   ├── evaluate.py
-│   ├── test_set.json
-│   └── experiments.md
-│
-├── tests/
-│   ├── test_chunking.py
-│   ├── test_ingestion.py
-│   └── test_retrieval.py
-│
-├── data/                 # Local data pack, not committed
-│   ├── documents/
-│   └── questions/
-│
-├── ask.py
-├── run_questions.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ helpdesk/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ __init__.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ pipeline.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ingestion.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ chunking.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ retrieval.py
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ generation.py
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tests/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ test_ingestion.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ test_chunking.py
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ test_retrieval.py
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ eval/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ test_set.json
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ evaluate.py
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ experiments.md
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ data/
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ (Locally supplied documents and questions)
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ask.py
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ run_questions.py
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ requirements.txt
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ .env.example
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ .gitignore
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ README.md
 ```
 
-**Note:** The `data/` directory is excluded from the public GitHub repository. Obtain the supplied capstone data pack separately and place the PDF documents inside `data/documents/` and sample questions inside `data/questions/`.
+*Note: The data pack and locally supplied files are not included in the public repository.*
 
-## 5. Installation and Setup
+## Installation and Setup
 
-### Step 1: Clone the repository
+### Prerequisites
+
+- Python 3.10 or above.
+- Git.
+- Google Gemini API key.
+- Windows, Linux, or macOS.
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/Harinadh2006/genai-nexus-m2-capstone-harinadh.git
 ```
 
-### Step 2: Open the project directory
+### Step 2: Navigate to the Project
 
 ```bash
 cd genai-nexus-m2-capstone-harinadh
 ```
 
-### Step 3: Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### Step 4: Activate the virtual environment
+### Step 3: Create a Virtual Environment
 
 Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+python -m venv .venv
 ```
 
-### Step 5: Install dependencies
+### Step 4: Activate the Virtual Environment
 
-```bash
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install Dependencies
+
+```powershell
 pip install -r requirements.txt
 ```
 
-## 6. Gemini API Configuration
+### Step 6: Configure Environment Variables
 
-1. Create a `.env` file in the project root.
-2. Add your Gemini API key:
+Create a `.env` file in the project root using `.env.example` as a template.
+
+Add your Gemini API key:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-3. Save the file.
-4. Never upload `.env` or expose your API key on GitHub.
+Do not commit your actual `.env` file or API key to GitHub.
 
-The project uses environment variables to keep API credentials separate from source code.
+### Step 7: Add the Supplied Data Pack
 
-## 7. Running the Application
+Place the required institutional PDF documents and question files in their expected local project locations.
 
-### Interactive Question Answering
+The data pack is excluded from the public repository.
+
+## Running the Application
+
+### Interactive Mode
 
 Run:
 
-```bash
+```powershell
 python ask.py
 ```
 
 Enter a student question when prompted.
 
-Example:
+### Single Question Mode
 
-```text
-Enter your question:
-What is the minimum attendance requirement?
+Run:
+
+```powershell
+python ask.py "What is the minimum attendance required for end-semester examinations?"
 ```
-
-The system displays:
-
-- Generated answer
-- Source PDF filename
-- Source page number
-- Don't-know status
 
 ### Batch Question Processing
 
 Run:
 
-```bash
+```powershell
 python run_questions.py data/questions/sample_questions.json results.json
 ```
 
-This processes the sample questions and saves the generated answers in `results.json`.
+This processes the supplied question set and saves the generated answers to `results.json`.
 
-## 8. Evaluation
-
-### Custom Evaluation
+### Evaluation
 
 Run:
 
-```bash
-python eval/evaluate.py results.json eval/test_set.json
+```powershell
+python data/score.py data/questions/sample_questions.json results.json
 ```
 
-The evaluator checks:
+The evaluation checks answer correctness, source correctness, and whether the system correctly declines questions that cannot be answered.
 
-- Expected answer keywords
-- Expected source document
-- Don't-know classification
+## Expected Output Format
 
-### Official Evaluation Result
+The main `ask(question)` function returns a structured Python dictionary.
 
-The project was evaluated using the official scoring script provided with the capstone data pack.
+Example:
 
-| Metric | Result |
-|---|---:|
-| Total test questions | 10 |
-| Correct answers | 30/30 |
-| Right sources | 10/10 |
-| Correct refusals | 10/10 |
-| **Total Score** | **50/50 (100%)** |
+```python
+{
+    "answer": "The required attendance is 80%.",
+    "sources": [
+        {
+            "doc": "circular_AC-07-2026_attendance.pdf",
+            "page": 1
+        }
+    ],
+    "dont_know": False
+}
+```
 
-All 10 official test cases passed, including document-based questions, source verification, and unsupported/prediction question refusals.
+For an unsupported question:
 
-**Note:** This score represents performance on the provided 10-question evaluation set and does not guarantee real-world accuracy.
+```python
+{
+    "answer": "I don't know",
+    "sources": [],
+    "dont_know": True
+}
+```
 
-The system also supports source-based calculations. For example, it calculates a 50% tuition refund from the documented semester tuition fee and includes the calculated amount in its answer.
+Actual answers and source references depend on the supplied documents and retrieved context.
 
-## 9. Automated Unit Testing
+## Testing
 
-Run all unit tests using:
+The project uses Python's built-in `unittest` framework.
 
-```bash
+Run all automated tests:
+
+```powershell
 python -m unittest discover -s tests -v
 ```
 
-Test coverage includes:
+### Latest Verified Test Results
 
-- PDF ingestion
-- Empty page handling
-- Multiple page extraction
-- Document chunking
-- Date preservation
-- Keyword retrieval
-- Exact clause matching
-- Latest circular priority
-- Top K retrieval limit
-
-**Test Result: 13/13 tests passed.**
-
-## 10. Retrieval Experiment
-
-A Top K comparison was conducted.
-
-| Configuration | Accuracy |
+| Test Module | Result |
 |---|---:|
-| Top K = 4 | 100% |
-| Top K = 2 | 100% |
+| PDF Ingestion | 3/3 PASS |
+| Document Chunking | 5/5 PASS |
+| Document Retrieval | 6/6 PASS |
+| **Total** | **14/14 PASS** |
 
-Both configurations achieved the same result on the current custom evaluation set.
+All 14 automated tests passed in the latest local verification.
 
-Top K = 4 was restored as the final configuration.
+## Official Sample Evaluation
 
-More details are available in `eval/experiments.md`.
+The project was tested using the supplied 10-question evaluation set.
 
-## 11. System Workflow
+### Latest Verified Results
 
-1. Load PDF documents.
-2. Extract text while preserving page information.
-3. Create document chunks.
-4. Retrieve relevant chunks for a student question.
-5. Send retrieved context to Gemini.
-6. Generate a grounded answer.
-7. Return the answer with source citations.
+| Evaluation Metric | Score |
+|---|---:|
+| Correct Answers | 30/30 |
+| Correct Source Attribution | 10/10 |
+| Correct Unknown Question Handling | 10/10 |
+| **Total Score** | **50/50** |
+| **Overall Score** | **100%** |
 
-## 12. Limitations
+The system successfully answered the supported questions and declined the questions requiring unavailable information in this evaluation.
 
-- Answers depend on the provided PDF documents.
-- Unsupported information is not assumed.
-- Individual academic decisions are not predicted.
-- Official records and policies cannot be modified by the assistant.
-- Evaluation accuracy is limited to the available test cases.
-- Retrieval uses keyword-based matching and may not identify every semantically related passage.
+These results represent the tested sample set and do not guarantee perfect accuracy for every possible question.
 
-## 13. Future Improvements
+## Retrieval Improvement Experiment
 
-- Semantic search and embedding-based retrieval
-- Improved table-aware document processing
-- More evaluation questions
-- Retrieval relevance threshold
-- Better handling of conflicting document versions
+A topic-based retrieval improvement was implemented to reduce weak and unrelated keyword matches.
 
-## 14. Viva and Demo Guide
+### Changes Implemented
 
-### 5-Minute Live Demonstration
+- Added topic-specific document rules.
+- Introduced topic-aware relevance scoring.
+- Filtered weak keyword matches.
+- Preserved exact clause-number matching.
+- Retained document-date-based ranking.
 
-1. Activate the Python virtual environment.
-2. Run the application using `python ask.py`.
-3. Ask a question about attendance rules.
-4. Show the generated answer with document name and page number.
-5. Ask an unsupported question, such as the Dean's phone number.
-6. Demonstrate that the system responds with "I don't know" instead of guessing.
-7. Run the batch question processing and show the evaluation results.
+### Verification
 
-### 10-Minute Code Explanation
+- Automated test suite: 14/14 passed.
+- Official sample evaluation: 50/50.
+- Manual re-evaluation query: returned the relevant examination circular and academic regulations.
 
-| Module | Responsibility |
-|---|---|
-| `ingestion.py` | Extracts text and page information from PDFs using PyPDF. |
-| `chunking.py` | Organizes extracted page text into chunks. |
-| `retrieval.py` | Finds relevant chunks using keyword and clause matching. |
-| `generation.py` | Generates grounded answers using the Gemini API. |
-| `pipeline.py` | Connects ingestion, chunking, retrieval and generation. |
-| `ask.py` | Provides the interactive terminal interface. |
-| `run_questions.py` | Processes multiple evaluation questions. |
-| `eval/evaluate.py` | Evaluates answers, sources and refusal behavior. |
+The official evaluation score remained 50/50 after the retrieval improvement.
 
-### Important Technical Concepts
+Detailed experiment observations and comparisons are documented in `eval/experiments.md`.
 
-- **RAG:** Retrieval-Augmented Generation combines document retrieval with answer generation.
-- **Grounded Answers:** Responses are generated using retrieved document content.
-- **Source Attribution:** Each supported answer includes its document name and page number.
-- **Safe Refusal:** Unsupported questions and individual decision predictions are not answered with guesses.
-- **Date Priority:** Newer applicable circulars receive priority over older regulations.
-- **Unit Testing:** Python unittest verifies ingestion, chunking and retrieval behavior.
+## Important Design Decisions
 
-### Test Results
+### Context-Grounded Answers
 
-- Official evaluation: 50/50 (100%) on the provided 10-question test set.
-- Automated unit tests: 13/13 passed.
-- Retrieval experiment: Top K = 4 and Top K = 2 both achieved 10/10 on the current custom evaluation set.
+The language model receives retrieved document content and is instructed to generate answers only from the supplied context.
 
-**Important:** Evaluation results demonstrate performance only on the supplied test cases. They do not guarantee accuracy for every possible student question.
+### Source-Based Responses
 
-## 15. Author
+The system returns document names and page numbers to help users verify the information.
 
-**Harinadh Rowthu**
+### Handling Newer Policies
 
-B.Tech - Computer Science and Engineering (Data Science)
+Document dates are considered during retrieval so newer policy documents can receive priority when relevant.
 
-KKR & KSR Institute of Technology and Sciences
+### Safe Unknown Handling
 
-## 16. Project Information
+The system is designed to decline questions when the required information cannot be supported by the available documents.
 
-**GenAI Nexus Fellowship - Module 2 Capstone**
+## Limitations
 
-**Project Name:** Campus Student Help Desk
+- Answer quality depends on the quality and completeness of the supplied documents.
+- PDF extraction may be affected by scanned pages, complex tables, or formatting.
+- Retrieval depends on the relevance of the extracted text and matching logic.
+- Gemini API availability and response quality can affect generation.
+- The system does not independently verify policies against external websites.
+- Questions outside the supplied institutional documents may be declined.
 
-**GitHub Repository:**  
+## Future Enhancements
+
+- Improve semantic retrieval.
+- Improve table and complex PDF extraction.
+- Expand the evaluation dataset.
+- Add more edge-case and regression tests.
+- Improve retrieval relevance for paraphrased questions.
+- Extend support for additional institutional documents.
+
+## Security and Privacy
+
+- API keys are stored in local environment variables.
+- `.env` is excluded from version control.
+- Supplied institutional data is not committed to the public repository.
+- The application uses the provided document collection as its knowledge source.
+
+## Repository
+
+GitHub:
+
 https://github.com/Harinadh2006/genai-nexus-m2-capstone-harinadh
+
+## Project Information
+
+**Project:** Campus Student Help Desk
+
+**Program:** GenAI Nexus Fellowship
+
+**Module:** Module 2 Ã¢â‚¬â€œ Capstone Project
+
+**Developer:** Harinadh Rowthu
+
+**Primary Language:** Python
+
+**AI Integration:** Google Gemini
 
 ---
 
-Thank you for exploring the Campus Student Help Desk project!
+*Developed as a document-grounded AI question-answering system for campus student support.*
+
+
